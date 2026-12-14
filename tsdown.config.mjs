@@ -9,6 +9,11 @@
  * module-table rows.
  */
 import { buildAppearanceStylesheet } from './src/client/surfaces/ds-bot/appearance.ts'
+import { createRequire } from 'node:module'
+import { dirname, join } from 'node:path'
+
+const mermaidRequire = createRequire(import.meta.resolve('mermaid'))
+const browserUuid = join(dirname(mermaidRequire.resolve('uuid/package.json')), 'dist/esm-browser/index.js')
 
 const EXTERNALS = [
   'react',
@@ -41,6 +46,7 @@ export default [
   },
   {
     name: 'dsh-enhance (client)',
+    alias: { uuid: browserUuid },
     entry: ['src/client/index.tsx'],
     outDir: 'lib',
     format: ['cjs'],
@@ -52,6 +58,7 @@ export default [
     external: EXTERNALS,
     outputOptions: {
       entryFileNames: 'client.js',
+      codeSplitting: false,
       banner: 'window.__ModuleLoader__.load({ id: "dsh-enhance", factory: (require) => {',
       intro: 'var module = { exports: {} }; var exports = module.exports;',
       footer: 'return module.exports; } });',
@@ -59,6 +66,7 @@ export default [
   },
   {
     name: 'dsh-enhance (DS Bot UI)',
+    alias: { uuid: browserUuid },
     entry: ['src/client/ds-bot.ts'],
     outDir: 'lib',
     format: ['esm'],
@@ -66,7 +74,7 @@ export default [
     target: 'es2022',
     dts: false,
     clean: false,
-    outputOptions: { entryFileNames: 'ds-bot.js' },
+    outputOptions: { entryFileNames: 'ds-bot.js', codeSplitting: false },
     plugins: [{
       name: 'ds-bot-appearance-css',
       generateBundle() {

@@ -12,7 +12,9 @@ import { installNativeAnnotations } from './surfaces/ds-bot/native-annotations.t
 import { installNativeAnnotationHistory } from './surfaces/ds-bot/native-annotation-history.ts'
 import { installNativeFileMenu } from './surfaces/ds-bot/native-file-menu.ts'
 import { registerNativeImageMenu } from './surfaces/ds-bot/native-image-menu.ts'
+import { registerNativeMermaid } from './surfaces/ds-bot/native-mermaid.ts'
 import { registerNativeFooterPanels, type NativePluginContext } from './surfaces/ds-bot/native-footer-panels.ts'
+import { hideNativePanelRows } from './surfaces/ds-bot/native-panel-rows.ts'
 import { css as annotationDisplay } from './styles/annotation-display.ts'
 import { css as fileMenu } from './styles/file-menu.ts'
 import { css as interactions } from './surfaces/ds-bot/native-interactions.css.ts'
@@ -50,8 +52,10 @@ export function apply(ctx: NativePluginContext): void {
   ctx.effect(() => installNativeAnnotations(document, enterToSend))
   ctx.effect(() => installNativeAnnotationHistory(document))
   registerNativeImageMenu(ctx, document)
+  registerNativeMermaid(ctx)
   ctx.effect(() => installNativeFileMenu(document))
   registerNativeFooterPanels(ctx, document)
+  hideNativePanelRows(ctx, document)
 }
 
 /** Sync committed plugin widths to the native layout action used by its Browser cap. */

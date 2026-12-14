@@ -1,4 +1,4 @@
-interface SlotEntry {
+export interface SlotEntry {
   id?: string
   key?: string
   options?: { label?: string | (() => string) }
@@ -20,12 +20,13 @@ export interface NativePluginContext {
   effect(mount: () => () => void): unknown
   get?(service: 'react'): unknown
   slots?: NativeSlots
-  slot?(options: { name: string; id: string }, component: () => unknown): unknown
+  slot?(options: { name: string; id: string; key?: string }, component: any): unknown
 }
 
 const panels = [
-  { id: 'open-artifact', name: 'Open Artifact', icon: 'ds-open-artifact-icon' },
-  { id: 'skills-manager', name: 'Skills Manager', icon: 'ds-footer-panel-icon' },
+  { id: 'open-artifact', name: 'Open Artifact', icon: 'ds-open-artifact-icon', registeredIcon: false },
+  { id: 'skills-manager', name: 'Skills Manager', icon: 'ds-footer-panel-icon', registeredIcon: true },
+  { id: 'media-desk', name: 'Media Desk', icon: 'ds-footer-panel-icon', registeredIcon: true },
 ]
 const panelList = 'sidebar.panellist'
 const footer = 'sidebar.footer.action'
@@ -63,7 +64,7 @@ export function registerNativeFooterPanels(ctx: NativePluginContext, doc: Docume
           .filter(button => !button.disabled && button.getAttribute('aria-label') === label)
         if (rows.length === 1) rows[0]?.click()
       }
-      const icon = panel.id === 'skills-manager'
+      const icon = panel.registeredIcon
         ? h(registration.component, { size: 16 }) : null
       return [h('button', { key: panel.id, type: 'button', className: 'bt-account', title: label, 'aria-label': label, onClick: open,
         [`data-ds-bot-enhance-${panel.id}`]: '' }, h('span', { className: 'bt-you', 'aria-hidden': true }, h('span', { className: panel.icon }, icon))) ]

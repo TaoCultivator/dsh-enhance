@@ -64,6 +64,7 @@ export const zh = {
   'anno.quote': '引用原文',
   'anno.comment': '我的意见',
   'autoLoad.loading': '正在加载更早的消息…',
+  'mermaid.flowchart': 'Mermaid 流程图',
 } as const
 
 /** Toolbar copy, English. */
@@ -127,6 +128,7 @@ export const en: Record<keyof typeof zh, string> = {
   'anno.quote': 'Quoted text',
   'anno.comment': 'User comment',
   'autoLoad.loading': 'Loading earlier messages…',
+  'mermaid.flowchart': 'Mermaid flowchart',
 }
 
 /** The key set every dictionary must cover. */

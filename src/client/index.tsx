@@ -36,6 +36,7 @@ import { installTurnBadge } from './turn-badge.ts'
 import { installFileMenu } from './file-menu.ts'
 import { LOCALE_NS, en, zh } from './locales.ts'
 import { currentSurface, featuresFor } from './surface.ts'
+import { registerMermaidChat, registerMermaidPreview } from './mermaid-preview.tsx'
 
 /** The one side conversation this page opens; later requests add to it. */
 let openSideChat: SessionId | undefined
@@ -71,6 +72,10 @@ export function apply(ctx: Context): void {
   const features = featuresFor(surface)
   ctx.effect(() => ctx.locale.register(LOCALE_NS, { zh, en }), 'dsh-enhance: dictionaries')
   installStyles(ctx)
+  if (surface !== 'ds-bot') {
+    registerMermaidPreview(ctx)
+    registerMermaidChat(ctx)
+  }
   if (surface === 'ds-bot') {
     ctx.effect(() => installPanelActions(document), 'dsh-enhance: DS Bot panel actions')
     ctx.effect(() => installSidebarBounce(document), 'dsh-enhance: DS Bot sidebar bounce')

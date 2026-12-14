@@ -10,9 +10,22 @@ const PILL_HEADER = 'header[class*="_header"]:has(.bt-head)'
 const NATIVE_PILL_HEADER = '.dsb-head:has(.bt-head)'
 
 const sidebarProfileCss = `
-/* Custom avatar images in the sidebar use the host crop without its inset ring. */
-.bt-leftcol :is(.bt-tile, .bt-row) > .bt-mark > .bt-mark[data-shape="image"] > .bt-mark-img {
+/* Custom avatar images use the host crop without its inset ring. 0.4.12 nests
+   the image directly under span.bt-mark; the ring would otherwise show on every
+   custom image: roster rows, group stacks, the profile tile and the chat title
+   pill. Only custom images carry this class, so nothing else is reset. */
+.bt-mark-img {
   box-shadow: none;
+}
+
+/* The profile card reads as a plain presence in every shell (portal agent
+   column and aside bot sidebar): no selected/hover rectangle and no role chip,
+   which collapses its slot. Click and keyboard focus keep the host outline. */
+.bt-tile-wrap > .bt-tile {
+  background: transparent !important;
+}
+.bt-tile-wrap > .bt-tile > .bt-chip {
+  display: none;
 }
 
 /* Keep the host profile above the scrollport so it can show the native sidebar
