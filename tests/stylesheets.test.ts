@@ -16,7 +16,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { SHEETS } from '../src/client/styles.ts'
-import { ENTRIES_ATTRIBUTE } from '../src/client/sidebar-top-row.ts'
+import { DUPLICATE_ATTRIBUTE, ENTRIES_ATTRIBUTE } from '../src/client/sidebar-top-row.ts'
 
 const STYLES_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'client', 'styles')
 
@@ -106,6 +106,19 @@ describe('registered sheets', () => {
     // side only would leave the icons unstyled in the footer.
     expect(css).toContain(`[${ENTRIES_ATTRIBUTE}]`)
     expect(css).toContain('display: contents')
+  })
+
+  it('keeps hosted panel glyphs centered and their unpin control out of the way', () => {
+    const css = SHEETS.find(([name]) => name === 'sidebar-layout.css')?.[1] ?? ''
+    expect(css).toMatch(/\[class\*="panelList"\] \[class\*="panelTrailing"\] \{\s*display: none/)
+    expect(css).toMatch(/\[class\*="panelList"\] > \[class\*="panelEntry"\] \{[^}]*width: 36px[^}]*border: none[^}]*border-radius: 12px/)
+    expect(css).toMatch(/\[class\*="panelUnpin"\] \{[^}]*width: 14px[^}]*opacity: 0/)
+  })
+
+  it('hides a footer action that duplicates an existing panel entry', () => {
+    const css = SHEETS.find(([name]) => name === 'sidebar-layout.css')?.[1] ?? ''
+    expect(css).toContain(`[${DUPLICATE_ATTRIBUTE}]`)
+    expect(css).toMatch(new RegExp(`\\[${DUPLICATE_ATTRIBUTE}\\] \\{\\s*display: none`))
   })
 
   it('paints every top-row background as the same square', () => {

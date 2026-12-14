@@ -147,6 +147,50 @@ export const css = String.raw`[class*="sidebarCol"] [class*="_root"] { position:
 }
 
 [class*="sidebarCol"] [class*="panelList"] [class*="panelTitle"] { display: none !important; }
+/* The host now wraps each panel row in an entry and paints the hover/active
+ * fill on that wrapper. It also renders a trailing-content seat inside the
+ * button and reserves 31px for it on hover; in a 36px square that empty seat
+ * is wider than the icon, so the glyph is pushed to the left edge while the
+ * fill stays centred. Hide the trailing seat in this icon-only row, and make
+ * the wrapper itself the same 36px square the button paints. */
+[class*="sidebarCol"] [class*="_root"]:not([class*="collapsed"]) [class*="panelList"] > [class*="panelEntry"] {
+  box-sizing: border-box !important;
+  flex: none !important;
+  width: 36px !important;
+  height: 36px !important;
+  border: none !important;
+  border-radius: 12px !important;
+  background-clip: border-box !important;
+}
+[class*="sidebarCol"] [class*="_root"]:not([class*="collapsed"]) [class*="panelList"] [class*="panelTrailing"] {
+  display: none !important;
+}
+/* The host's unpin control is a 28px overlay sized for a full-width labelled
+ * row. In a 36px icon square it covers almost the whole button, so hovering a
+ * panel showed a pin and clicking the panel hit unpin instead. Keep it as a
+ * small corner target that appears only when that target itself is hovered
+ * or keyboard-focused; the icon area remains the panel's click target. */
+[class*="sidebarCol"] [class*="_root"]:not([class*="collapsed"]) [class*="panelList"] [class*="panelUnpin"] {
+  top: 1px !important;
+  right: 1px !important;
+  width: 14px !important;
+  height: 14px !important;
+  padding: 0 !important;
+  border-radius: 4px !important;
+  opacity: 0 !important;
+}
+[class*="sidebarCol"] [class*="_root"]:not([class*="collapsed"]) [class*="panelList"] [class*="panelUnpin"] svg {
+  width: 10px !important;
+  height: 10px !important;
+}
+@media (hover: hover) {
+  [class*="sidebarCol"] [class*="_root"]:not([class*="collapsed"]) [class*="panelList"] [class*="panelUnpin"]:hover {
+    opacity: 1 !important;
+  }
+}
+[class*="sidebarCol"] [class*="_root"]:not([class*="collapsed"]) [class*="panelList"] [class*="panelUnpin"]:focus-visible {
+  opacity: 1 !important;
+}
 [class*="sidebarCol"] [class*="panelList"] button[class*="panelRow"] {
   box-sizing: border-box !important;
   width: 36px !important;
@@ -180,6 +224,11 @@ export const css = String.raw`[class*="sidebarCol"] [class*="_root"] { position:
 [class*="sidebarCol"] [class*="panelList"] > [data-dsh-enhance-entries] > :not(button),
 [class*="sidebarCol"] [class*="panelList"] [class*="entryRow"] {
   display: contents !important;
+}
+/* A plugin that already has a panel icon keeps its panel icon and loses the
+ * footer shortcut that would render the same destination a second time. */
+[class*="sidebarCol"] [class*="panelList"] > [data-dsh-enhance-entries] [data-dsh-enhance-duplicate] {
+  display: none !important;
 }
 /* The plugin's own "wide" variant is built for the footer row: it turns the
  * trigger into an icon+label pill that fills that row's width, which means

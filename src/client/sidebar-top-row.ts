@@ -30,6 +30,9 @@
 /** Marks the relocated container, for both the stylesheet and the disposer. */
 export const ENTRIES_ATTRIBUTE = 'data-dsh-enhance-entries'
 
+/** Marks a footer action the panel navigation already represents. */
+export const DUPLICATE_ATTRIBUTE = 'data-dsh-enhance-duplicate'
+
 /**
  * Install the relocation.
  * @param root - document the plugin is mounted in.
@@ -51,16 +54,42 @@ export function installSidebarTopRow(root: Document): () => void {
     return null
   }
 
-  /** Move the footer's action container into the panel row, once. */
+  /**
+   * Move the footer's action container into the panel row, then hide the
+   * footer actions that repeat a panel the host already renders. A plugin can
+   * register the same destination in both slots; its footer shortcut is then
+   * a duplicate of its panel icon, not a second feature.
+   */
   const relocate = (): void => {
     const found = locate()
     if (found === null) return
     const { nav, actions } = found
-    if (actions.parentElement === nav) return
-    home = actions.parentElement
-    homeNext = actions.nextElementSibling
-    actions.setAttribute(ENTRIES_ATTRIBUTE, '')
-    nav.append(actions)
+    if (actions.parentElement !== nav) {
+      home = actions.parentElement
+      homeNext = actions.nextElementSibling
+      actions.setAttribute(ENTRIES_ATTRIBUTE, '')
+      nav.append(actions)
+    }
+
+    const panelPlugins = new Set<string>()
+    for (const entry of nav.querySelectorAll<HTMLElement>('[class*="panelEntry"]')) {
+      if (actions.contains(entry)) continue
+      for (const icon of entry.querySelectorAll<HTMLElement>('[class*="panelGlyph"] [data-plugin]')) {
+        const plugin = icon.getAttribute('data-plugin')
+        if (plugin !== null && plugin !== '') panelPlugins.add(plugin)
+      }
+    }
+    const footerList = actions.querySelector<HTMLElement>('[data-slot="sidebar.footer.action"]')
+    for (const item of Array.from(footerList?.children ?? actions.children)) {
+      if (item.nodeType !== 1) continue
+      const element = item as Element
+      const plugin = element.getAttribute('data-plugin')
+      if (plugin !== null && plugin !== '' && panelPlugins.has(plugin)) {
+        element.setAttribute(DUPLICATE_ATTRIBUTE, '')
+      } else {
+        element.removeAttribute(DUPLICATE_ATTRIBUTE)
+      }
+    }
   }
 
   const schedule = (): void => {
@@ -109,6 +138,9 @@ export function installSidebarTopRow(root: Document): () => void {
     mountWatcher.disconnect()
     const moved = root.querySelector<HTMLElement>(`[${ENTRIES_ATTRIBUTE}]`)
     if (moved === null || home === null) return
+    for (const duplicate of moved.querySelectorAll(`[${DUPLICATE_ATTRIBUTE}]`)) {
+      duplicate.removeAttribute(DUPLICATE_ATTRIBUTE)
+    }
     moved.removeAttribute(ENTRIES_ATTRIBUTE)
     if (homeNext !== null && homeNext.parentElement === home) home.insertBefore(moved, homeNext)
     else home.append(moved)
