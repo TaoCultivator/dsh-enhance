@@ -126,7 +126,13 @@ export function apply(ctx: Context): void {
   // The "Workspaces" heading names the tree under it and nothing more. The row
   // that replaces it counts sessions and workspaces, and switches to running
   // and unread counts while either of those is above zero.
-  if (features.sectionStats) ctx.effect(() => installSectionStats(ctx, document), 'dsh-enhance: section stats')
+  if (features.sectionStats) {
+    // DS Bot does not provide uiSession.sessionStatus; mount the DSH-only
+    // projections in a child fiber so the plugin still activates there.
+    ctx.inject(['uiSession.sessionStatus'], scope => {
+      scope.effect(() => installSectionStats(scope, document), 'dsh-enhance: section stats')
+    })
+  }
   // The Electron shell opens at a fixed 1280x820 and remembers nothing; the page it
   // shows is allowed to size the window, so the first launch fills the work area and
   // later launches reopen at the frame the last one closed with. A browser tab has
@@ -135,7 +141,11 @@ export function apply(ctx: Context): void {
     ctx.effect(() => installStartupGeometry(window), 'dsh-enhance: window geometry')
   }
   // DSH reports unread completions to its Host route and the browser Badging API.
-  if (features.badge) ctx.effect(() => installTurnBadge(ctx), 'dsh-enhance: turn badge')
+  if (features.badge) {
+    ctx.inject(['uiSession.sessionStatus'], scope => {
+      scope.effect(() => installTurnBadge(scope), 'dsh-enhance: turn badge')
+    })
+  }
   if (features.sideChat) registerSideChat(ctx, t)
 
   /**
