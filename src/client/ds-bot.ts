@@ -11,7 +11,7 @@ import { installPanelActions } from './surfaces/ds-bot/panel-actions.ts'
 import { installNativeAnnotations } from './surfaces/ds-bot/native-annotations.ts'
 import { installNativeAnnotationHistory } from './surfaces/ds-bot/native-annotation-history.ts'
 import { installNativeFileMenu } from './surfaces/ds-bot/native-file-menu.ts'
-import { registerNativeImageMenu } from './surfaces/ds-bot/native-image-menu.ts'
+import { registerNativeAttachmentMenu } from './surfaces/ds-bot/native-attachment-menu.ts'
 import { registerNativeMermaid } from './surfaces/ds-bot/native-mermaid.ts'
 import { registerNativeFooterPanels, type NativePluginContext } from './surfaces/ds-bot/native-footer-panels.ts'
 import { hideNativePanelRows } from './surfaces/ds-bot/native-panel-rows.ts'
@@ -51,7 +51,7 @@ export function apply(ctx: NativePluginContext): void {
   const enterToSend = observeEnterToSend(ctx)
   ctx.effect(() => installNativeAnnotations(document, enterToSend))
   ctx.effect(() => installNativeAnnotationHistory(document))
-  registerNativeImageMenu(ctx, document)
+  registerNativeAttachmentMenu(ctx, document)
   registerNativeMermaid(ctx)
   ctx.effect(() => installNativeFileMenu(document))
   registerNativeFooterPanels(ctx, document)
