@@ -18,6 +18,36 @@ const sidebarProfileCss = `
   box-shadow: none;
 }
 
+/* Role tags in the Bot and group rows use the smaller, fully rounded capsule
+   requested for the roster. Keep this scoped to the native left sidebar so
+   settings and document labels retain their host sizing. */
+.bt-leftcol .bt-tag {
+  flex: 0 1 auto;
+   min-width: 0;
+   max-width: 100%;
+   margin-left: auto;
+   overflow: hidden;
+   text-align: right;
+   text-overflow: ellipsis;
+   white-space: nowrap;
+   font-size: calc(10px * var(--bt-fs, 1));
+  line-height: calc(14px * var(--bt-fs, 1));
+  padding: 0 5px;
+  border-radius: 999px;
+  corner-shape: round;
+}
+.bt-leftcol .bt-row-body {
+  min-width: 0;
+}
+.bt-leftcol .bt-row-body > .bt-row-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bt-leftcol .bt-row-body > .bt-tag {
+  margin-left: auto;
+}
+
 /* The profile card reads as a plain presence in every shell (portal agent
    column and aside bot sidebar): no selected/hover rectangle and no role chip,
    which collapses its slot. Click and keyboard focus keep the host outline. */
@@ -43,6 +73,9 @@ const sidebarProfileCss = `
 }
 .bt-leftcol > .bt-side:not(.bt-rail) > .bt-list:has(> .bt-tile-wrap:first-child) {
   margin-top: var(--ds-profile-height);
+  /* Keep the sidebar as the tile's containing block. A positioned scrollport
+     clips the translated tile together with the rows. */
+  position: static;
 }
 .bt-leftcol > .bt-side:not(.bt-rail) > .bt-list > .bt-tile-wrap:first-child {
   /* The static block position is the scrollport's top. Anchor inline sizing

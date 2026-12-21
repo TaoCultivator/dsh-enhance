@@ -16,6 +16,7 @@ import { completionUnreadIds } from '../src/client/badge-policy.ts'
 import { DSH_SELECTORS, DS_BOT_SELECTORS, selectorsFor } from '../src/client/selectors.ts'
 import { css as dsBotMarkdownAnchors } from '../src/client/surfaces/ds-bot/markdown-anchors.ts'
 import { css as dsBotChrome } from '../src/client/surfaces/ds-bot/chrome.ts'
+import { css as dsBotInteractions } from '../src/client/surfaces/ds-bot/native-interactions.css.ts'
 import { DETAILS_MIN, LEFT_MIN } from '../src/client/surfaces/ds-bot/panel-widths.ts'
 import {
   BACKDROP_VAR,
@@ -304,9 +305,22 @@ describe('style sets', () => {
 
   it('reserves space above the list for the transparent main profile and hides its role chip', () => {
     const profile = '.bt-leftcol > .bt-side:not(.bt-rail) > .bt-list > .bt-tile-wrap:first-child'
-    expect(dsBotChrome).toContain('.bt-list:has(> .bt-tile-wrap:first-child) {\n  margin-top: var(--ds-profile-height);')
+    expect(dsBotChrome).toMatch(/\.bt-list:has\(> \.bt-tile-wrap:first-child\) \{[^}]*margin-top: var\(--ds-profile-height\);[^}]*position: static;/)
     expect(dsBotChrome).toContain(`${profile} > .bt-tile > .bt-chip {\n  display: none;`)
     expect(dsBotChrome).toMatch(/:has\(> \.bt-list > \.bt-tile-wrap:first-child > \.bt-tile > \.bt-task-pill\) \{[^}]*--ds-profile-task-height: 26px;/)
+  })
+
+  it('shrinks native sidebar role tags into round capsules', () => {
+    expect(dsBotChrome).toMatch(/\.bt-leftcol \.bt-tag \{[^}]*margin-left: auto;[^}]*text-align: right;[^}]*font-size: calc\(10px \* var\(--bt-fs, 1\)\);[^}]*line-height: calc\(14px \* var\(--bt-fs, 1\)\);[^}]*padding: 0 5px;[^}]*border-radius: 999px;[^}]*corner-shape: round;/)
+  })
+
+  it('keeps native row content stretched so previews clear the avatar lane', () => {
+    expect(dsBotChrome).toContain('.bt-leftcol .bt-row-body {\n  min-width: 0;\n}')
+    expect(dsBotChrome).not.toMatch(/\.bt-leftcol \.bt-row-body \{[^}]*align-items:\s*center;/)
+  })
+
+  it('rounds the sidebar scrollbar thumb after edge alignment changes its borders', () => {
+    expect(dsBotInteractions).toContain('border-radius: 999px !important;')
   })
 
   it('keeps the settings subheader clickable above the panel caption band', () => {

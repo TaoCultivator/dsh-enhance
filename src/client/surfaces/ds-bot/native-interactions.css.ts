@@ -92,6 +92,7 @@ body[data-ds-dark-theme] ::highlight(ds-enhance-annotated) { background-color: r
 .bt-leftcol:is([data-left="open"], [data-left="drawer"]) > .bt-side:not(.bt-rail) > .bt-list::-webkit-scrollbar-thumb {
   border-left-width: 8px;
   border-right-width: 0;
+  border-radius: 999px !important;
 }
 /* Reserve the inner four pixels for the thumb; resize remains available outside. */
 .bt-leftcol:is([data-left="open"], [data-left="drawer"]) > .bt-leftcol-grip {
