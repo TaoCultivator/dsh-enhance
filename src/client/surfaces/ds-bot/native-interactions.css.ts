@@ -109,6 +109,29 @@ body[data-ds-dark-theme] ::highlight(ds-enhance-annotated) { background-color: r
 .bt-leftcol .bt-sec[data-collapsed="false"]:hover .bt-sec-body-in::before {
   left: 9.75px;
 }
+/* The grouped row starts at 10px and the guide ends at 11.25px. Shift only
+   the painted fill by 5px, leaving the button and its focus outline full width. */
+.bt-leftcol .bt-sec[data-collapsed="false"] > .bt-sec-body > .bt-sec-body-in > .bt-row {
+  isolation: isolate;
+  background: transparent;
+}
+.bt-leftcol .bt-sec[data-collapsed="false"] > .bt-sec-body > .bt-sec-body-in > .bt-row::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 5px;
+  z-index: -1;
+  border-radius: inherit;
+  corner-shape: inherit;
+  background-color: var(--ds-group-row-fill, transparent);
+  transition: inherit;
+  pointer-events: none;
+}
+.bt-leftcol .bt-sec[data-collapsed="false"] > .bt-sec-body > .bt-sec-body-in > .bt-row:hover {
+  --ds-group-row-fill: var(--bt-hover);
+}
+.bt-leftcol .bt-sec[data-collapsed="false"] > .bt-sec-body > .bt-sec-body-in > .bt-row:is(:active, [aria-current="page"]) {
+  --ds-group-row-fill: var(--bt-active);
+}
 .ds-native-footer-shortcuts { display: contents; }
 [data-ds-bot-enhance-open-artifact], [data-ds-bot-enhance-skills-manager] { -webkit-app-region: no-drag; }
 .dsh-file-menu { -webkit-app-region: no-drag; }
