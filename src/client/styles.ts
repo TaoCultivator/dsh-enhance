@@ -12,7 +12,7 @@ import { css as annotationDisplay } from './styles/annotation-display.ts'
 import { css as dsBotChrome } from './surfaces/ds-bot/chrome.ts'
 import { css as dsBotMarkdownAnchors } from './surfaces/ds-bot/markdown-anchors.ts'
 import { css as dsBotOlder } from './surfaces/ds-bot/auto-load-earlier.ts'
-import { currentSurface, stylePluginId, type Surface } from './surface.ts'
+import { currentSurface, isMacPlatform, stylePluginId, type Surface } from './surface.ts'
 
 /** Stable plugin identity stamped onto every injected style tag. */
 export const PLUGIN_ID = 'dsh-enhance'
@@ -77,7 +77,7 @@ export function installStyleSheets(
 ): void {
   const pluginId = stylePluginId(surface)
   // DS Bot's desktop preload omits the host's data-platform marker.
-  if (surface === 'ds-bot' && /^Mac/.test(document.defaultView?.navigator.platform ?? '')) {
+  if (surface === 'ds-bot' && isMacPlatform(document)) {
     ctx.effect(() => {
       const root = document.documentElement
       root.setAttribute('data-ds-enhance-mac', '')

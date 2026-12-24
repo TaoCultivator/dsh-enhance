@@ -18,6 +18,7 @@ import { hideNativePanelRows } from './surfaces/ds-bot/native-panel-rows.ts'
 import { css as annotationDisplay } from './styles/annotation-display.ts'
 import { css as fileMenu } from './styles/file-menu.ts'
 import { css as interactions } from './surfaces/ds-bot/native-interactions.css.ts'
+import { isMacPlatform } from './surface.ts'
 
 const nativeSheets = [
   ['document-preview.css', nativeDocumentPreviewCss],
@@ -32,10 +33,11 @@ const nativeSheets = [
 /** Standalone DS Bot ESM entry for the host's UI plugin runtime. */
 export function apply(ctx: NativePluginContext): void {
   if (typeof document === 'undefined') return
+  const macChrome = isMacPlatform(document)
   installStyleSheets(ctx, document, 'ds-bot', nativeSheets)
   ctx.effect(() => installSidebarBounce(document))
   ctx.effect(() => installSidebarScrollbar(document))
-  ctx.effect(() => installSidebarToolbar(document))
+  if (macChrome) ctx.effect(() => installSidebarToolbar(document))
   ctx.effect(() => installLiquidGlass(document))
   let sidebarWidth: number | undefined
   let setHostSidebarWidth: ((width: number) => void) | undefined
@@ -47,7 +49,7 @@ export function apply(ctx: NativePluginContext): void {
     setHostSidebarWidth = setter
     if (setter && sidebarWidth !== undefined) setter(sidebarWidth)
   })
-  ctx.effect(() => installPanelActions(document, { native: true }))
+  if (macChrome) ctx.effect(() => installPanelActions(document, { native: true }))
   const enterToSend = observeEnterToSend(ctx)
   ctx.effect(() => installNativeAnnotations(document, enterToSend))
   ctx.effect(() => installNativeAnnotationHistory(document))

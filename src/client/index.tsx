@@ -35,7 +35,7 @@ import { installStartupGeometry, isDesktopShell } from './window-geometry.ts'
 import { installTurnBadge } from './turn-badge.ts'
 import { installFileMenu } from './file-menu.ts'
 import { LOCALE_NS, en, zh } from './locales.ts'
-import { currentSurface, featuresFor } from './surface.ts'
+import { currentSurface, featuresFor, isMacPlatform } from './surface.ts'
 import { registerMermaidChat, registerMermaidPreview } from './mermaid-preview.tsx'
 
 /** The one side conversation this page opens; later requests add to it. */
@@ -70,6 +70,7 @@ export function apply(ctx: Context): void {
   const t: TranslateNS<typeof LOCALE_NS> = ctx.locale.bind(LOCALE_NS)
   const surface = currentSurface()
   const features = featuresFor(surface)
+  const macChrome = isMacPlatform(document)
   ctx.effect(() => ctx.locale.register(LOCALE_NS, { zh, en }), 'dsh-enhance: dictionaries')
   installStyles(ctx)
   if (surface !== 'ds-bot') {
@@ -77,7 +78,10 @@ export function apply(ctx: Context): void {
     registerMermaidChat(ctx)
   }
   if (surface === 'ds-bot') {
-    ctx.effect(() => installPanelActions(document), 'dsh-enhance: DS Bot panel actions')
+    // The panel-actions rewriter belongs to the macOS caption-band layout: it
+    // moves the top action row into the tab strip. On Windows it hides the
+    // host's own gear / + / × row, so install it on macOS only.
+    if (macChrome) ctx.effect(() => installPanelActions(document), 'dsh-enhance: DS Bot panel actions')
     ctx.effect(() => installSidebarBounce(document), 'dsh-enhance: DS Bot sidebar bounce')
     ctx.inject(['layout'], scope => {
       scope.effect(() => installFooterPanels(scope, document, (target, Icon) => {

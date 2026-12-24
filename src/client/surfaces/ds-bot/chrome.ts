@@ -291,11 +291,15 @@ body[data-ds-dark-theme] {
   --bt-user: color-mix(in srgb, var(--bt-ink) 12%, var(--bt-main)) !important;
 }
 
-/* Keep the expanded toolbar's previous top clearance on legacy surfaces. */
-.bt-leftcol:not([data-left="rail"]) {
+/* Keep the expanded toolbar's previous top clearance on legacy surfaces.
+   These clearances belong to the macOS caption band. On Windows the host's
+   native two-row sidebar header already fits the title bar, so the chrome
+   rules must leave it alone (they used to squash the rows, hide the brand and
+   the sidebar toggle, and turn the whole column into a drag region). */
+html[data-ds-enhance-mac] .bt-leftcol:not([data-left="rail"]) {
   padding-top: 5px !important;
 }
-.bt-leftcol .bt-side-top {
+html[data-ds-enhance-mac] .bt-leftcol .bt-side-top {
   justify-content: flex-end;
   flex-wrap: wrap;
   padding-top: 0 !important;
@@ -306,15 +310,15 @@ body[data-ds-dark-theme] {
 /* Frameless shells may put native window controls at the left. Keep the
    toolbar out of their 88px area, including the sidebar's 12px left inset.
    Extra actions wrap within the remaining space at compact widths. */
-${legacyChrome ? 'html[data-windows-titlebar]' : 'html[data-windows-titlebar][data-ds-enhance-mac]:not([data-fullscreen])'} .bt-leftcol .bt-side-top {
+${legacyChrome ? 'html[data-ds-enhance-mac][data-windows-titlebar]' : 'html[data-windows-titlebar][data-ds-enhance-mac]:not([data-fullscreen])'} .bt-leftcol .bt-side-top {
   padding-left: max(76px, var(--bt-caption-start, 0px));
 }
-.bt-leftcol .bt-side-top button {
+html[data-ds-enhance-mac] .bt-leftcol .bt-side-top button {
   -webkit-app-region: no-drag !important;
   width: 30px !important;
   height: 30px !important;
 }
-.bt-leftcol .bt-side-top .bt-round svg {
+html[data-ds-enhance-mac] .bt-leftcol .bt-side-top .bt-round svg {
   width: 18px !important;
   height: 18px !important;
 }
@@ -456,7 +460,7 @@ ${pillHeader} .bt-island .bt-goal-panel {
    its entrance animation instead of changing fixed containing blocks midway.
    Top-aligned with the 14px traffic lights (their top sits at 13px in the 40px
    band), as requested — the row's own top edge matches the lights' top edge. */
-${CORNER_ROW}:not(:popover-open) {
+html[data-ds-enhance-mac] ${CORNER_ROW}:not(:popover-open) {
   position: absolute !important;
   top: calc(13px - var(--dsh-frame-chrome-top, 0px)) !important;
   right: 20px !important;
@@ -503,17 +507,18 @@ ${CORNER_ROW} button,
   -webkit-app-region: no-drag !important;
 }
 
-/* Reserve the detached buttons' 36px height down to viewport y=49 (13 + 36). */
-.bt-panel-view:has(> .bt-drawer-top) {
+/* Reserve the detached buttons' 36px height down to viewport y=49 (13 + 36).
+   The row is only detached on macOS; Windows keeps the host's in-flow row. */
+html[data-ds-enhance-mac] .bt-panel-view:has(> .bt-drawer-top) {
   padding-top: max(0px, calc(49px - var(--bt-caption-band, 0px))) !important;
 }
 
 /* In the tabbed panel the details view follows the strip. Keep its actions
    in that flow so they never cover the tab labels or the panel close button. */
-.bt-panel:has(> .bt-ptabs) > .bt-panel-view:has(> .bt-drawer-top) {
+html[data-ds-enhance-mac] .bt-panel:has(> .bt-ptabs) > .bt-panel-view:has(> .bt-drawer-top) {
   padding-top: 0 !important;
 }
-.bt-panel:has(> .bt-ptabs) > .bt-panel-view > .bt-drawer-top:not(:popover-open) {
+html[data-ds-enhance-mac] .bt-panel:has(> .bt-ptabs) > .bt-panel-view > .bt-drawer-top:not(:popover-open) {
   position: relative !important;
   inset: auto !important;
   padding: 6px 20px 0 12px !important;
@@ -658,11 +663,12 @@ html[data-windows-titlebar] .bt-panel:has(> .bt-panel-view > .bt-subhead) > .bt-
 }
 
 ${legacyChrome ? `/* Only expanded columns have an expanded minimum; the width module owns the
-   actual drag. This keeps the static floor below the host's 264px. */
-.bt-leftcol:is([data-left="open"], [data-left="drawer"]) {
+   actual drag. This keeps the static floor below the host's 264px. The host
+   owns these bounds on Windows. */
+html[data-ds-enhance-mac] .bt-leftcol:is([data-left="open"], [data-left="drawer"]) {
   min-width: 220px !important;
 }
-.bt-leftcol[data-left="rail"] {
+html[data-ds-enhance-mac] .bt-leftcol[data-left="rail"] {
   min-width: 0 !important;
   /* With the toggle removed, keep the first avatar below native window controls.
      The live inline width still owns both the rail and its resize boundary. */
@@ -670,7 +676,7 @@ ${legacyChrome ? `/* Only expanded columns have an expanded minimum; the width m
 }
 ` : ''}
 
-/* ---- Window drag from the sidebar background (desktop only) ---- */
+/* ---- Window drag from the sidebar background (macOS desktop only) ---- */
 
 /* The desktop shell is frameless, so the sidebar's empty background is the
    natural place to grab the window on the left. The host's base.css turns the
@@ -682,13 +688,13 @@ ${legacyChrome ? `/* Only expanded columns have an expanded minimum; the width m
    receives pointer events, including gaps between rows. A single no-drag box
    replaces the moving no-drag rectangles for each list control.
    The grip is carved out so panel-widths.ts keeps owning its resize gesture. */
-html[data-windows-titlebar] .bt-leftcol {
+html[data-ds-enhance-mac][data-windows-titlebar] .bt-leftcol {
   -webkit-app-region: drag !important;
 }
-html[data-windows-titlebar] .bt-leftcol > .bt-side > .bt-list,
-html[data-windows-titlebar] .bt-leftcol :is(button, a, input, textarea, select,
+html[data-ds-enhance-mac][data-windows-titlebar] .bt-leftcol > .bt-side > .bt-list,
+html[data-ds-enhance-mac][data-windows-titlebar] .bt-leftcol :is(button, a, input, textarea, select,
   [contenteditable="true"], [role="menu"], [role="menuitem"], [role="menuitemcheckbox"]):not(.bt-list *),
-html[data-windows-titlebar] .bt-leftcol-grip {
+html[data-ds-enhance-mac][data-windows-titlebar] .bt-leftcol-grip {
   -webkit-app-region: no-drag !important;
 }
 
@@ -702,7 +708,7 @@ html[data-windows-titlebar] .bt-leftcol-grip {
    the overlay is removed and dragging returns. A .bt-menu exists only while a
    popup is open (none is parked in the DOM), and any other popup also dismisses
    on the first background click, so widening the no-drag window for it is safe. */
-html[data-windows-titlebar] body:has(> .bt-menu) .bt-leftcol {
+html[data-ds-enhance-mac][data-windows-titlebar] body:has(> .bt-menu) .bt-leftcol {
   -webkit-app-region: no-drag !important;
 }
 
@@ -792,10 +798,10 @@ ${sidebarProfileCss}
 ${legacyChrome ? `/* Sidebar visibility is controlled by the host shortcut and the existing grip.
    Hide the Bot controls and the shell fallback, which is exposed after the Bot
    column unmounts. Otherwise hiding the sidebar reveals another open button. */
-.bt-title-toggle,
-.bt-side-collapse,
-button[data-sidebar-toggle],
-button[data-sidebar-opener] {
+html[data-ds-enhance-mac] .bt-title-toggle,
+html[data-ds-enhance-mac] .bt-side-collapse,
+html[data-ds-enhance-mac] button[data-sidebar-toggle],
+html[data-ds-enhance-mac] button[data-sidebar-opener] {
   display: none !important;
 }
 
@@ -806,7 +812,7 @@ button[data-sidebar-opener] {
   border-top-right-radius: 0 !important;
 }
 
-.bt-side-top .bt-brand {
+html[data-ds-enhance-mac] .bt-side-top .bt-brand {
   display: none !important;
 }
 

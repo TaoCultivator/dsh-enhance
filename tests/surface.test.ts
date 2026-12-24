@@ -130,10 +130,10 @@ describe('style sets', () => {
     expect(dsBotChrome).toContain('position: absolute !important')
     expect(dsBotChrome).toContain('top: 12px !important')
     expect(dsBotChrome).toContain('right: 20px !important')
-    expect(dsBotChrome).toContain('.bt-side-top .bt-brand')
+    expect(dsBotChrome).toContain('html[data-ds-enhance-mac] .bt-side-top .bt-brand')
     expect(dsBotChrome).toContain('min-width: 220px !important')
     expect(dsBotChrome).toContain('border-top-right-radius: 0 !important')
-    expect(dsBotChrome).toContain('.bt-title-toggle,\n.bt-side-collapse,')
+    expect(dsBotChrome).toContain('html[data-ds-enhance-mac] .bt-title-toggle,\nhtml[data-ds-enhance-mac] .bt-side-collapse,')
   })
 
   it('styles the sidebar actions like the other tool buttons', () => {
@@ -144,10 +144,10 @@ describe('style sets', () => {
   })
 
   it('right-aligns the expanded actions and reserves desktop caption space', () => {
-    expect(dsBotChrome).toMatch(/\.bt-leftcol \.bt-side-top \{\s*justify-content: flex-end;\s*flex-wrap: wrap;/)
-    expect(dsBotChrome).toMatch(/html\[data-windows-titlebar\] \.bt-leftcol \.bt-side-top \{\s*padding-left: max\(76px, var\(--bt-caption-start, 0px\)\);/)
-    expect(dsBotChrome).toMatch(/\.bt-leftcol:not\(\[data-left="rail"\]\) \{\s*padding-top: 5px !important;/)
-    expect(dsBotChrome).toMatch(/\.bt-leftcol\[data-left="rail"\] \{[^}]*padding-top: max\(20px, calc\(max\(var\(--bt-lc-clear, 0px\), var\(--dsh-windows-titlebar-height, 0px\)\) \+ 8px\)\) !important;/)
+    expect(dsBotChrome).toMatch(/html\[data-ds-enhance-mac\] \.bt-leftcol \.bt-side-top \{\s*justify-content: flex-end;\s*flex-wrap: wrap;/)
+    expect(dsBotChrome).toMatch(/html\[data-ds-enhance-mac\]\[data-windows-titlebar\] \.bt-leftcol \.bt-side-top \{\s*padding-left: max\(76px, var\(--bt-caption-start, 0px\)\);/)
+    expect(dsBotChrome).toMatch(/html\[data-ds-enhance-mac\] \.bt-leftcol:not\(\[data-left="rail"\]\) \{\s*padding-top: 5px !important;/)
+    expect(dsBotChrome).toMatch(/html\[data-ds-enhance-mac\] \.bt-leftcol\[data-left="rail"\] \{[^}]*padding-top: max\(20px, calc\(max\(var\(--bt-lc-clear, 0px\), var\(--dsh-windows-titlebar-height, 0px\)\) \+ 8px\)\) !important;/)
   })
 
   it('draws the rail + button as the same disc as the account and plugins buttons', () => {
@@ -251,8 +251,8 @@ describe('style sets', () => {
   })
 
   it('keeps details controls below the tab strip when both are present', () => {
-    expect(dsBotChrome).toContain('.bt-panel:has(> .bt-ptabs) > .bt-panel-view > .bt-drawer-top:not(:popover-open) {\n  position: relative !important;\n  inset: auto !important;')
-    expect(dsBotChrome).toContain('.bt-panel:has(> .bt-ptabs) > .bt-panel-view:has(> .bt-drawer-top) {\n  padding-top: 0 !important;')
+    expect(dsBotChrome).toContain('html[data-ds-enhance-mac] .bt-panel:has(> .bt-ptabs) > .bt-panel-view > .bt-drawer-top:not(:popover-open) {\n  position: relative !important;\n  inset: auto !important;')
+    expect(dsBotChrome).toContain('html[data-ds-enhance-mac] .bt-panel:has(> .bt-ptabs) > .bt-panel-view:has(> .bt-drawer-top) {\n  padding-top: 0 !important;')
   })
 
   it('removes the extra caption band only from the macOS tabbed panel', () => {
@@ -276,14 +276,14 @@ describe('style sets', () => {
   it('drags the desktop window from the sidebar background, controls keep no-drag', () => {
     // The frameless desktop keeps a drag handle outside the list viewport.
     expect(dsBotChrome).toMatch(
-      /html\[data-windows-titlebar\] \.bt-leftcol\s*\{\s*-webkit-app-region:\s*drag !important;/
+      /html\[data-ds-enhance-mac\]\[data-windows-titlebar\] \.bt-leftcol\s*\{\s*-webkit-app-region:\s*drag !important;/
     )
-    expect(dsBotChrome).toContain('html[data-windows-titlebar] .bt-leftcol > .bt-side > .bt-list,')
-    expect(dsBotChrome).toContain('html[data-windows-titlebar] .bt-leftcol :is(button, a, input, textarea, select,')
+    expect(dsBotChrome).toContain('html[data-ds-enhance-mac][data-windows-titlebar] .bt-leftcol > .bt-side > .bt-list,')
+    expect(dsBotChrome).toContain('html[data-ds-enhance-mac][data-windows-titlebar] .bt-leftcol :is(button, a, input, textarea, select,')
     expect(dsBotChrome).toContain('[role="menuitemcheckbox"]):not(.bt-list *)')
-    expect(dsBotChrome).toContain('html[data-windows-titlebar] .bt-leftcol-grip {')
+    expect(dsBotChrome).toContain('html[data-ds-enhance-mac][data-windows-titlebar] .bt-leftcol-grip {')
     expect(dsBotChrome).toMatch(
-      /html\[data-windows-titlebar\] \.bt-leftcol-grip \{\s*-webkit-app-region:\s*no-drag !important;/
+      /html\[data-ds-enhance-mac\]\[data-windows-titlebar\] \.bt-leftcol-grip \{\s*-webkit-app-region:\s*no-drag !important;/
     )
     // The only drag rule is the scoped one; nothing else turns the column into a
     // drag handle outside the desktop shell.
@@ -296,7 +296,7 @@ describe('style sets', () => {
     // close them, so the empty area looks stuck. While any sidebar .bt-menu is
     // open, drop the drag so the outside click lands and dismisses the popup.
     expect(dsBotChrome).toMatch(
-      /html\[data-windows-titlebar\] body:has\(> \.bt-menu\) \.bt-leftcol\s*\{\s*-webkit-app-region:\s*no-drag !important;/
+      /html\[data-ds-enhance-mac\]\[data-windows-titlebar\] body:has\(> \.bt-menu\) \.bt-leftcol\s*\{\s*-webkit-app-region:\s*no-drag !important;/
     )
     // It is the only rule keyed on the open-menu overlay, so no other state can
     // accidentally leave the column non-draggable.

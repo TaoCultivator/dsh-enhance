@@ -61,6 +61,20 @@ export function resetSurfaceForTests(): void {
 }
 
 /**
+ * Whether this page runs on macOS.
+ *
+ * DS Bot's desktop preload omits the host's data-platform marker, so the DS
+ * Bot chrome rules key off this check (through data-ds-enhance-mac) and the
+ * caption-band scripts only mount there. Windows keeps the host's own layout.
+ * @param doc - document to inspect; defaults to the page's document.
+ * @returns true on macOS.
+ */
+export function isMacPlatform(doc?: Document): boolean {
+  const root = doc ?? (typeof document === 'undefined' ? undefined : document)
+  return /^Mac/.test(root?.defaultView?.navigator.platform ?? '')
+}
+
+/**
  * Probe the page: the boot graph first, then the DS Bot column.
  *
  * DS Boot injects `window.__DSH_BOOT__` as a manifest whose `entries` is an
