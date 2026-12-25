@@ -1,0 +1,325 @@
+{
+  "environment": {
+    "platform": "Win32",
+    "hasWindowsTitlebar": true,
+    "hasMacMarker": false,
+    "viewport": {
+      "w": 1440,
+      "h": 900,
+      "dpr": 1.5
+    },
+    "baseHasWindowsTitlebar": true,
+    "baseHasMacMarker": false,
+    "basePlatform": "Win32"
+  },
+  "baseline": {
+    "rects": {
+      "leftcol": {
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 900,
+        "top": 0,
+        "left": 0
+      },
+      "sideTop": {
+        "x": 12,
+        "y": 5,
+        "width": 256,
+        "height": 52,
+        "top": 5,
+        "left": 12
+      },
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "left": 0
+      },
+      "titleToggle": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "left": 0
+      },
+      "panel": {
+        "x": 1120,
+        "y": 0,
+        "width": 320,
+        "height": 900,
+        "top": 0,
+        "left": 1120
+      },
+      "drawerTop": {
+        "x": 1322,
+        "y": 13,
+        "width": 98,
+        "height": 40,
+        "top": 13,
+        "left": 1322
+      },
+      "panelView": {
+        "x": 1121,
+        "y": 40,
+        "width": 319,
+        "height": 860,
+        "top": 40,
+        "left": 1121
+      }
+    },
+    "hit": {
+      "tag": "DIV",
+      "cls": "bt-leftcol",
+      "isToggleOrChild": false
+    },
+    "computed": {
+      "sideTop": {
+        "flex-wrap": "wrap",
+        "justify-content": "flow-end",
+        "gap": "3px",
+        "padding-top": "0px",
+        "padding-right": "0px",
+        "padding-left": "4px",
+        "align-items": "center",
+        "display": "flex"
+      },
+      "brand": {
+        "display": "none",
+        "visibility": "visible",
+        "opacity": "1",
+        "width": "auto",
+        "height": "auto"
+      },
+      "titleToggle": {
+        "display": "none",
+        "visibility": "visible",
+        "pointer-events": "auto",
+        "-webkit-app-region": "no-drag",
+        "position": "fixed",
+        "top": "6px",
+        "left": "12px",
+        "z-index": "30"
+      },
+      "leftcol": {
+        "padding-top": "5px",
+        "min-width": "220px",
+        "-webkit-app-region": "drag",
+        "position": "fixed",
+        "width": "280px"
+      },
+      "panel": {
+        "padding-top": "40px",
+        "position": "fixed",
+        "width": "320px",
+        "right": "0px",
+        "top": "0px"
+      },
+      "panelView": {
+        "padding-top": "9px",
+        "display": "flex",
+        "position": "static"
+      },
+      "drawerTop": {
+        "display": "flex",
+        "position": "absolute",
+        "top": "13px",
+        "right": "20px",
+        "z-index": "50",
+        "padding": "0px",
+        "opacity": "1",
+        "visibility": "visible"
+      }
+    },
+    "toggle": {
+      "clicked": false,
+      "before": {
+        "exists": true,
+        "dataLeft": "open",
+        "x": 0,
+        "width": 280,
+        "right": 280,
+        "leaving": false,
+        "toggleDisplay": "none"
+      },
+      "collapsed": null,
+      "restored": null,
+      "error": "TimeoutError: locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.bt-title-toggle')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" title=\"收起侧边栏\" data-left=\"open\" aria-label=\"收起侧边栏\" class=\"bt-title-toggle\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visibl"
+    },
+    "counts": {
+      "leftcol": 1,
+      "sideTop": 1,
+      "brand": 1,
+      "titleToggle": 1,
+      "panel": 1,
+      "drawerTop": 1,
+      "panelActions": 0,
+      "panelActionButtons": 0,
+      "tile": 1,
+      "tabs": 0
+    }
+  },
+  "pr": {
+    "rects": {
+      "leftcol": {
+        "x": 0,
+        "y": 0,
+        "width": 280,
+        "height": 900,
+        "top": 0,
+        "left": 0
+      },
+      "sideTop": {
+        "x": 12,
+        "y": 40,
+        "width": 256,
+        "height": 52,
+        "top": 40,
+        "left": 12
+      },
+      "brand": {
+        "x": 16,
+        "y": 52,
+        "width": 56.5,
+        "height": 28,
+        "top": 52,
+        "left": 16
+      },
+      "titleToggle": {
+        "x": 12,
+        "y": 6,
+        "width": 28,
+        "height": 28,
+        "top": 6,
+        "left": 12
+      },
+      "panel": {
+        "x": 1120,
+        "y": 0,
+        "width": 320,
+        "height": 900,
+        "top": 0,
+        "left": 1120
+      },
+      "drawerTop": {
+        "x": 1121,
+        "y": 40,
+        "width": 319,
+        "height": 40,
+        "top": 40,
+        "left": 1121
+      },
+      "panelView": {
+        "x": 1121,
+        "y": 40,
+        "width": 319,
+        "height": 860,
+        "top": 40,
+        "left": 1121
+      }
+    },
+    "hit": {
+      "tag": "svg",
+      "cls": "[object SVGAnimatedString]",
+      "isToggleOrChild": true
+    },
+    "computed": {
+      "sideTop": {
+        "flex-wrap": "nowrap",
+        "justify-content": "flow-start",
+        "gap": "2px",
+        "padding-top": "0px",
+        "padding-right": "2px",
+        "padding-left": "4px",
+        "align-items": "center",
+        "display": "flex"
+      },
+      "brand": {
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "width": "42.5px",
+        "height": "20px"
+      },
+      "titleToggle": {
+        "display": "flex",
+        "visibility": "visible",
+        "pointer-events": "auto",
+        "-webkit-app-region": "no-drag",
+        "position": "fixed",
+        "top": "6px",
+        "left": "12px",
+        "z-index": "30"
+      },
+      "leftcol": {
+        "padding-top": "40px",
+        "min-width": "0px",
+        "-webkit-app-region": "none",
+        "position": "fixed",
+        "width": "280px"
+      },
+      "panel": {
+        "padding-top": "40px",
+        "position": "fixed",
+        "width": "320px",
+        "right": "0px",
+        "top": "0px"
+      },
+      "panelView": {
+        "padding-top": "0px",
+        "display": "flex",
+        "position": "static"
+      },
+      "drawerTop": {
+        "display": "flex",
+        "position": "static",
+        "top": "auto",
+        "right": "auto",
+        "z-index": "auto",
+        "padding": "6px 12px 2px",
+        "opacity": "1",
+        "visibility": "visible"
+      }
+    },
+    "toggle": {
+      "clicked": true,
+      "before": {
+        "exists": true,
+        "dataLeft": "open",
+        "x": 0,
+        "width": 280,
+        "right": 280,
+        "leaving": false,
+        "toggleDisplay": "flex"
+      },
+      "collapsed": {
+        "exists": false
+      },
+      "restored": {
+        "exists": true,
+        "dataLeft": "open",
+        "x": 0,
+        "width": 280,
+        "right": 280,
+        "leaving": false,
+        "toggleDisplay": "flex"
+      },
+      "error": null
+    },
+    "counts": {
+      "leftcol": 1,
+      "sideTop": 1,
+      "brand": 1,
+      "titleToggle": 1,
+      "panel": 1,
+      "drawerTop": 1,
+      "panelActions": 0,
+      "panelActionButtons": 0,
+      "tile": 1,
+      "tabs": 0
+    }
+  }
+}
